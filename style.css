@@ -1,0 +1,64 @@
+@font-face{font-family:Manrope;src:url(manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Manrope,system-ui,sans-serif;color:#15202e;background:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2{line-height:1.08;letter-spacing:-.035em;font-weight:750;text-wrap:balance}
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:20px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:10px}
+.name{font-weight:700}
+.top a{padding:12px 0;font-weight:700;text-underline-offset:4px}
+
+.intro{padding-block:36px 48px}
+.intro h1{font-size:clamp(2.35rem,10.2vw,4.6rem);max-width:15em}
+.intro p{margin-top:20px;max-width:34em}
+
+/* Каждая работа: полоса в цвете самого сайта */
+.work{--bg:#ddd;--ink:#15202e;--btn:#15202e;--btn-ink:#fff;background:var(--bg);color:var(--ink);display:flow-root;overflow:hidden;overflow:clip}
+.adv{--bg:#dcdcdc;--btn:#a81826}
+.epi{--bg:#63e3c5;--ink:#0d2b29;--btn:#0d2b29}
+.rie{--bg:#0d2a4a;--ink:#fff;--btn:#ffcf5c;--btn-ink:#0d2a4a}
+.cafe{--bg:#d3f24b;--ink:#10291b;--btn:#14753b}
+.work .wrap{padding-top:52px}
+.work h2,.contact h2{font-size:clamp(2rem,8vw,3.2rem)}
+.kind{margin-top:12px;font-weight:700}
+.kind+p{margin-top:12px;max-width:30em}
+.open,.write{display:inline-flex;align-items:center;min-height:54px;margin-top:24px;padding:12px 24px;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.open:active,.write:active{transform:translateY(1px)}
+
+.show{margin-top:40px}
+.desk{display:none}
+.phone{width:min(74vw,300px);margin:0 auto -56px;padding:9px;border-radius:40px;background:#0b0d10}
+.screen{aspect-ratio:1/2;overflow:hidden;border-radius:31px;background:#fff}
+.screen img{width:100%}
+
+/* Экран внутри телефона листается вместе со страницей */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .phone{view-timeline:--phone block}
+    .screen img{animation:leaf linear both;animation-timeline:--phone;animation-range:cover 42% cover 92%}
+    @keyframes leaf{to{transform:translateY(-60%)}}
+  }
+}
+
+.contact{--btn:#15202e;--btn-ink:#fff;padding-block:72px 64px}
+.contact h2+p{margin-top:16px}
+.num{margin-top:16px}
+
+@media (max-width:420px){.open,.write{display:flex;justify-content:center}}
+
+@media (min-width:900px){
+  body{font-size:18px}
+  .wrap{padding-inline:40px}
+  .intro{padding-block:64px 88px}
+  .work .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center;padding-block:88px}
+  .work h2{font-size:2.9rem}
+  .show{position:relative;margin:0;padding:0 0 56px 0}
+  .desk{display:block;width:100%;border-radius:12px;margin-left:72px;max-width:none}
+  .phone{position:absolute;left:0;bottom:0;width:200px;margin:0;padding:7px;border-radius:30px}
+  .screen{border-radius:24px}
+  .contact{padding-block:112px}
+}
